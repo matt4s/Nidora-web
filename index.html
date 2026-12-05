@@ -8,8 +8,9 @@
   <meta name="description" content="Conoce NidoraVM, NidoraOS, NidoraApps, Nidu y SpaceFlows.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <script src="tema.js"></script>
-  <link rel="stylesheet" href="estilos.css?v=capturas">
-  <script src="portada.js" defer></script>
+  <link rel="stylesheet" href="estilos.css?v=demos">
+  <script src="portada.js?v=demos" defer></script>
+  <link rel="stylesheet" href="demos.css">
 </head>
 <body id="inicio">
   <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -37,13 +38,39 @@
             <legend class="solo-lector">Vistas de la aplicación</legend>
             <input type="radio" name="vista" id="vista-ventana" checked><label for="vista-ventana">Ventana</label>
             <input type="radio" name="vista" id="vista-escritorio"><label for="vista-escritorio">Modo escritorio</label>
-            <div class="capturas-modos">
-              <figure class="modo-ventana"><a class="captura" href="capturas/ventana.webp"><img src="capturas/ventana.webp" alt="Captura de Nidora en modo ventana con el chat abierto"></a></figure>
-              <figure class="modo-escritorio">
-                <a class="captura" href="capturas/escritorio.webp"><img src="capturas/escritorio.webp" alt="Captura del modo escritorio con las barras y la ventana de Ajustes"></a>
-              </figure>
+            <div class="modos-demo">
+              <div class="modo-ventana"><div class="app-demo chat-demo" aria-label="Demostración del modo ventana">
+      <div class="marco-demo"><span>Trabajo</span><span aria-hidden="true">⊞　−　□　×</span></div>
+      <aside class="riel-demo" aria-hidden="true"><img src="logo.svg" alt=""><span>▢</span><span>◯</span><span>▤</span><span>⚙</span></aside>
+      <div class="chat-layout">
+        <aside><b>Nueva sesión</b><span>Revisar el cálculo</span></aside>
+        <div class="chat-cuerpo"><b>Revisar el cálculo</b>
+          <p class="mensaje-demo">¿Por qué falla el total?</p>
+          <p>Se redondea antes de sumar los impuestos. Hay que sumar primero.</p>
+          <div class="entrada-demo"><span>Escribe un mensaje</span><span aria-hidden="true">↑</span></div>
+        </div>
+      </div>
+    </div></div>
+              <div class="modo-escritorio"><div class="app-demo escritorio-demo" aria-label="Demostración del modo escritorio">
+      <div class="barra-escritorio-demo"><b>Escritorios</b><b>Aplicaciones</b><span aria-hidden="true">▱　☷</span></div>
+      <aside class="riel-demo" aria-hidden="true"><img src="logo.svg" alt=""><span>▢</span><span>◯</span><span>▤</span><span>⚙</span></aside>
+      <div class="ajustes-demo">
+            <div class="ajustes-lateral"><b>Ajustes</b><span class="">Apariencia</span><span class="">General</span><span class="">Complementos</span><span class="actual">Barras</span><span class="">Escritorio</span><span class="">Pantallas</span><span class="">Máquina</span></div>
+            <div class="ajustes-cuerpo"><b>Barras</b>
+              <p>Cada barra se configura por espacio.</p>
+              <div class="muestras-barras" aria-hidden="true"><i></i><i></i><i></i></div>
+              <strong>Barra de pestañas</strong>
+              <fieldset class="forma-demo"><legend>Forma</legend>
+                <label><input type="radio" name="forma" checked>Marco</label>
+                <label><input type="radio" name="forma">Islas</label>
+                <label><input type="radio" name="forma">Redondeadas</label>
+              </fieldset>
+            </div>
+          </div>
+    </div></div>
             </div>
           </fieldset>
+          <p class="nota-demo">Vistas interactivas de demostración</p>
         </div>
       </div>
     </section>
@@ -56,7 +83,17 @@
           <p>Cuando un espacio necesita ejecutar aplicaciones, Nidora inicia su propia microVM. Su disco conserva los datos de las aplicaciones entre sesiones.</p>
           <a class="documento" href="https://github.com/matt4s/NidoraVM">Ver documentación <span class="solo-lector">(NidoraVM)</span></a>
         </div>
-        <figure class="vista-seccion"><a class="captura" href="capturas/maquina.webp"><img src="capturas/maquina.webp" alt="Ajustes de Máquina de Nidora con el botón para encender la microVM"></a></figure>
+        <div class="vista-seccion"><div class="app-demo demo-maquina">
+      <div class="marco-demo"><span>Trabajo</span><span aria-hidden="true">⊞　−　□　×</span></div>
+      <aside class="riel-demo" aria-hidden="true"><img src="logo.svg" alt=""><span>▢</span><span>◯</span><span>▤</span><span>⚙</span></aside>
+      <div class="maquina-cuerpo">
+        <aside><b>Ajustes</b><span>Apariencia</span><span>Escritorio</span><span class="actual">Máquina</span></aside>
+        <div><b>Máquina</b><p data-maquina-estado>La máquina está apagada</p>
+          <button type="button" data-maquina data-inicio="Encender" data-fin="Apagar" data-activa="La máquina está encendida" data-inactiva="La máquina está apagada" aria-pressed="false">Encender</button>
+          <small>Demostración</small>
+        </div>
+      </div>
+    </div></div>
       </section>
       <section class="pieza" id="os">
         <div class="texto">
@@ -74,7 +111,11 @@
           <p>El lanzador reúne aplicaciones instaladas en NidoraOS y complementos activos del espacio. NidoraOS ejecuta apps de Linux y aplicaciones compatibles de Windows a través de Wine.</p>
           <a class="documento" href="https://github.com/matt4s/Nidora/blob/main/docs/nidoraos.md#catálogo-de-aplicaciones-instaladas">Ver documentación <span class="solo-lector">(NidoraApps)</span></a>
         </div>
-        <figure class="vista-seccion"><a class="captura" href="capturas/lanzador.webp"><img src="capturas/lanzador.webp" alt="Captura del lanzador de Nidora con aplicaciones de prueba"></a></figure>
+        <div class="vista-seccion"><div class="app-demo lanzador-demo">
+      <label><span aria-hidden="true">⌕</span><input data-filtrar type="search" placeholder="Buscar aplicaciones" aria-label="Buscar en el lanzador de demostración"></label>
+      <div class="iconos-demo"><div><i aria-hidden="true">▤</i>Bloc de notas</div><div><i aria-hidden="true">⇆</i>LocalSend</div><div><i aria-hidden="true">▣</i>Tienda</div><div><i aria-hidden="true">◯</i>Chat</div></div>
+      <p hidden data-sin-apps>Sin resultados</p>
+    </div></div>
       </section>
       <section class="pieza" id="nidu">
         <div class="texto">
@@ -92,7 +133,26 @@
           <p>Un lienzo de nodos para organizar pasos y ver los permisos entre herramientas y recursos. Ya puedes diseñar flujos y probar una selección. La ejecución automática está prevista.</p>
           <a class="documento" href="https://github.com/matt4s/Nidora/blob/main/docs/decisiones/0042-spaceflows.md">Ver documentación <span class="solo-lector">(SpaceFlows)</span></a>
         </div>
-        <figure class="vista-seccion"><a class="captura" href="capturas/flujos.webp"><img src="capturas/flujos.webp" alt="Captura de una prueba de SpaceFlows con cinco nodos rectangulares conectados"></a></figure>
+        <div class="vista-seccion"><div class="app-demo flujos-demo" data-flujo>
+      <div class="marco-demo"><span>Trabajo</span><span aria-hidden="true">⊞　−　□　×</span></div>
+      <aside class="riel-demo" aria-hidden="true"><img src="logo.svg" alt=""><span>▢</span><span>◯</span><span>▤</span><span>⚙</span></aside>
+      <div class="lienzo-demo">
+        <div class="mandos-flujo"><span>Sin título</span><button type="button" data-probar>Probar flujo</button></div>
+        <div class="plano-flujo">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M28 32 H38 M62 32 H72 M96 31 C108 31 62 72 72 73"/>
+            <path class="ruta-alterna" d="M96 35 C109 35 20 73 38 73"/>
+          </svg>
+          <button type="button" class="nodo nodo-0" style="--nx:16%;--ny:32%" aria-pressed="false" data-detalle="Inicio del flujo">
+        <span class="icono-nodo" aria-hidden="true">▷</span><span><b>Al pulsar</b><small></small></span></button><button type="button" class="nodo nodo-1" style="--nx:50%;--ny:32%" aria-pressed="false" data-detalle="Lee un archivo del espacio">
+        <span class="icono-nodo" aria-hidden="true">▤</span><span><b>Leer archivo</b><small>notas.txt</small></span></button><button type="button" class="nodo nodo-2" style="--nx:84%;--ny:32%" aria-pressed="false" data-detalle="Elige una salida según la condición">
+        <span class="icono-nodo" aria-hidden="true">◇</span><span><b>Condición</b><small>pagado</small></span></button><button type="button" class="nodo nodo-3" style="--nx:50%;--ny:73%" aria-pressed="false" data-detalle="Salida alternativa">
+        <span class="icono-nodo" aria-hidden="true">♧</span><span><b>Avisarte</b><small></small></span></button><button type="button" class="nodo nodo-4" style="--nx:84%;--ny:73%" aria-pressed="false" data-detalle="La suma es 9">
+        <span class="icono-nodo" aria-hidden="true">▦</span><span><b>Sumar cifras</b><small>2 3 4</small></span></button>
+        </div>
+        <div class="pie-flujo"><span aria-hidden="true">100%</span><p role="status" data-flujo-estado data-original="Selecciona un nodo para ver su función" data-hecho="Prueba de ejemplo · 4 pasos · La suma es 9">Selecciona un nodo para ver su función</p></div>
+      </div>
+    </div></div>
       </section>
       <section class="descarga" id="descarga">
         <div><h2>Descarga Nidora</h2><p>El proyecto está en prealfa, con Windows como primera plataforma. Consulta las versiones y los archivos disponibles en GitHub.</p></div>

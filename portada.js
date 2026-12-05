@@ -54,3 +54,44 @@ if ("IntersectionObserver" in window) {
   }, { threshold: 0.18 });
   document.querySelectorAll(".pieza, .descarga").forEach(seccion => observador.observe(seccion));
 }
+
+for (const botonMaquina of document.querySelectorAll("[data-maquina]")) {
+  const estado = botonMaquina.parentElement.querySelector("[data-maquina-estado]");
+  botonMaquina.addEventListener("click", () => {
+    const encendida = botonMaquina.getAttribute("aria-pressed") === "false";
+    botonMaquina.setAttribute("aria-pressed", String(encendida));
+    botonMaquina.textContent = encendida ? botonMaquina.dataset.fin : botonMaquina.dataset.inicio;
+    estado.textContent = encendida ? botonMaquina.dataset.activa : botonMaquina.dataset.inactiva;
+  });
+}
+
+for (const campo of document.querySelectorAll("[data-filtrar]")) {
+  const lanzador = campo.closest(".lanzador-demo");
+  const iconos = [...lanzador.querySelectorAll(".iconos-demo > div")];
+  const vacio = lanzador.querySelector("[data-sin-apps]");
+  campo.addEventListener("input", () => {
+    const consulta = campo.value.trim().toLocaleLowerCase();
+    for (const icono of iconos) {
+      icono.hidden = !icono.textContent.toLocaleLowerCase().includes(consulta);
+    }
+    vacio.hidden = iconos.some(icono => !icono.hidden);
+  });
+}
+
+for (const flujo of document.querySelectorAll("[data-flujo]")) {
+  const nodos = flujo.querySelectorAll(".nodo");
+  const estado = flujo.querySelector("[data-flujo-estado]");
+  for (const nodo of nodos) {
+    nodo.addEventListener("click", () => {
+      const elegido = nodo.getAttribute("aria-pressed") === "false";
+      flujo.classList.remove("flujo-probado");
+      for (const otro of nodos) otro.setAttribute("aria-pressed", String(elegido && otro === nodo));
+      estado.textContent = elegido ? nodo.dataset.detalle : estado.dataset.original;
+    });
+  }
+  flujo.querySelector("[data-probar]").addEventListener("click", () => {
+    for (const nodo of nodos) nodo.setAttribute("aria-pressed", "false");
+    flujo.classList.add("flujo-probado");
+    estado.textContent = estado.dataset.hecho;
+  });
+}

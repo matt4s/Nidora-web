@@ -105,12 +105,9 @@ h2 { font-size: clamp(2rem,4vw,3.65rem); }
 .vistas input:checked + label { color: var(--tinta); background: var(--papel); border-color: var(--linea); }
 .vistas input:focus-visible + label { outline: 2px solid var(--foco); outline-offset: 2px; }
 figure { margin: 0; }
-.captura { display: block; border-radius: .8rem; overflow: hidden; border: 1px solid var(--linea); background: var(--papel); }
-.captura img { display: block; width: 100%; height: auto; }
-.capturas-modos .captura { box-shadow: 0 1rem 3rem light-dark(#2c45742c,#0007); }
 .modo-ventana,.modo-escritorio { display: none; }
-#vista-ventana:checked ~ .capturas-modos .modo-ventana,
-#vista-escritorio:checked ~ .capturas-modos .modo-escritorio { display: block; }
+#vista-ventana:checked ~ .modos-demo .modo-ventana,
+#vista-escritorio:checked ~ .modos-demo .modo-escritorio { display: block; }
 #flujos { grid-template-columns: minmax(0,.66fr) minmax(0,1.34fr); }
 .firma { width: 3.75rem; height: 3.75rem; overflow: visible; margin-bottom: .8rem; }
 .firma-aro { transform-origin: 32px 32px; transform: rotate(205deg); }
