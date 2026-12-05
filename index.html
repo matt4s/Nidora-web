@@ -8,7 +8,7 @@
   <meta name="description" content="Conoce NidoraVM, NidoraOS, NidoraApps, Nidu y SpaceFlows.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <script src="tema.js"></script>
-  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="estilos.css?v=capturas">
   <script src="portada.js" defer></script>
 </head>
 <body id="inicio">
@@ -25,25 +25,25 @@
     </div>
   </header>
   <main id="contenido">
-    <section class="portada">
+    <section class="portada"><div class="campo-vivo" aria-hidden="true"></div>
       <div class="marco hero">
-        <div class="presentacion">
-          <h1>Tu espacio.<br>Su propio sistema.</h1>
+        <div class="presentacion"><svg class="firma" viewBox="0 0 64 64" aria-hidden="true"><g class="firma-aro"><path class="firma-trazo" pathLength="100" d="M42 15.68A20 20 0 1 1 22 15.68"/><circle class="firma-punto" style="--orden:0" cx="42" cy="15.68" r="4.5"/><circle class="firma-punto" style="--orden:1" cx="51.7" cy="29.53" r="4.5"/><circle class="firma-punto" style="--orden:2" cx="47.32" cy="45.86" r="4.5"/><circle class="firma-punto" style="--orden:3" cx="32" cy="53" r="4.5"/><circle class="firma-punto" style="--orden:4" cx="16.68" cy="45.86" r="4.5"/><circle class="firma-punto" style="--orden:5" cx="12.3" cy="29.53" r="4.5"/><circle class="firma-punto" style="--orden:6" cx="22" cy="15.68" r="4.5"/><circle class="firma-centro" cx="32" cy="33" r="8"/><circle class="firma-onda" cx="32" cy="33" r="8"/></g></svg>
+          <h1>El escritorio<br>de tu agente.</h1>
           <p>Nidora es un escritorio en desarrollo para trabajar con agentes. Cada proyecto reúne sus aplicaciones, archivos y flujos en un espacio propio.</p>
           <div class="acciones"><a class="boton" href="#arquitectura">Explorar Nidora</a><a href="#descarga">Ver descargas</a></div>
         </div>
-        <div class="esquema" aria-label="Esquema de la arquitectura de Nidora">
-          <div class="ventana">
-            <div class="titulo-ventana"><img src="logo.svg" alt=""><b>Nidora</b><span>Escritorio</span></div>
-            <div class="pestanas" aria-hidden="true"><span>Proyecto</span><span>+</span></div>
-            <div class="espacio">
-              <small>Espacio de trabajo</small>
-              <a class="vm" href="#vm"><b>NidoraVM</b><span>MicroVM</span></a>
-              <a class="sistema" href="#os"><b>NidoraOS</b><span>Linux <span aria-hidden="true">/</span> Wine</span></a>
-              <div class="conexiones"><a href="#apps">NidoraApps</a><a href="#nidu">Nidu</a><a href="#flujos">SpaceFlows</a></div>
+        <div class="vistas">
+          <fieldset>
+            <legend class="solo-lector">Vistas de la aplicación</legend>
+            <input type="radio" name="vista" id="vista-ventana" checked><label for="vista-ventana">Ventana</label>
+            <input type="radio" name="vista" id="vista-escritorio"><label for="vista-escritorio">Modo escritorio</label>
+            <div class="capturas-modos">
+              <figure class="modo-ventana"><a class="captura" href="capturas/ventana.webp"><img src="capturas/ventana.webp" alt="Captura de Nidora en modo ventana con el chat abierto"></a></figure>
+              <figure class="modo-escritorio">
+                <a class="captura" href="capturas/escritorio.webp"><img src="capturas/escritorio.webp" alt="Captura del modo escritorio con las barras y la ventana de Ajustes"></a>
+              </figure>
             </div>
-          </div>
-          <p class="leyenda">Ilustración del escritorio y su arquitectura</p>
+          </fieldset>
         </div>
       </div>
     </section>
@@ -56,7 +56,7 @@
           <p>Cuando un espacio necesita ejecutar aplicaciones, Nidora inicia su propia microVM. Su disco conserva los datos de las aplicaciones entre sesiones.</p>
           <a class="documento" href="https://github.com/matt4s/NidoraVM">Ver documentación <span class="solo-lector">(NidoraVM)</span></a>
         </div>
-        <div class="grafico" aria-hidden="true"><div class="maquina"><small>Espacio de trabajo</small><div><b>NidoraVM</b><span>Disco propio</span><div class="capa">NidoraOS</div></div></div></div>
+        <figure class="vista-seccion"><a class="captura" href="capturas/maquina.webp"><img src="capturas/maquina.webp" alt="Ajustes de Máquina de Nidora con el botón para encender la microVM"></a></figure>
       </section>
       <section class="pieza" id="os">
         <div class="texto">
@@ -74,7 +74,7 @@
           <p>El lanzador reúne aplicaciones instaladas en NidoraOS y complementos activos del espacio. NidoraOS ejecuta apps de Linux y aplicaciones compatibles de Windows a través de Wine.</p>
           <a class="documento" href="https://github.com/matt4s/Nidora/blob/main/docs/nidoraos.md#catálogo-de-aplicaciones-instaladas">Ver documentación <span class="solo-lector">(NidoraApps)</span></a>
         </div>
-        <div class="grafico" aria-hidden="true"><div class="apps"><div><i>▤</i>Bloc de notas</div><div><i>⇆</i>LocalSend</div><div><i>▣</i>Tienda</div></div></div>
+        <figure class="vista-seccion"><a class="captura" href="capturas/lanzador.webp"><img src="capturas/lanzador.webp" alt="Captura del lanzador de Nidora con aplicaciones de prueba"></a></figure>
       </section>
       <section class="pieza" id="nidu">
         <div class="texto">
@@ -92,11 +92,7 @@
           <p>Un lienzo de nodos para organizar pasos y ver los permisos entre herramientas y recursos. Ya puedes diseñar flujos y probar una selección. La ejecución automática está prevista.</p>
           <a class="documento" href="https://github.com/matt4s/Nidora/blob/main/docs/decisiones/0042-spaceflows.md">Ver documentación <span class="solo-lector">(SpaceFlows)</span></a>
         </div>
-        <div class="grafico" aria-hidden="true"><div class="lienzo">
-          <div class="herramientas"><b>SpaceFlows</b><span>＋</span><span>▧</span><span>▷</span><span>− &nbsp;100%&nbsp; ＋</span></div>
-          <div class="flujo"><span>Archivos</span><i></i><span>Paso</span><i></i><span>Complemento</span></div>
-          <div class="inspector">Apariencia　Actividad　General</div>
-        </div></div>
+        <figure class="vista-seccion"><a class="captura" href="capturas/flujos.webp"><img src="capturas/flujos.webp" alt="Captura de una prueba de SpaceFlows con cinco nodos rectangulares conectados"></a></figure>
       </section>
       <section class="descarga" id="descarga">
         <div><h2>Descarga Nidora</h2><p>El proyecto está en prealfa, con Windows como primera plataforma. Consulta las versiones y los archivos disponibles en GitHub.</p></div>
