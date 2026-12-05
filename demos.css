@@ -1,13 +1,21 @@
-/* Las demostraciones usan la misma paleta de las vistas oscuras de Nidora. */
+/* La interfaz adopta el esquema activo de la portada en sus dos variantes. */
 .app-demo {
-  --base: #111317;
-  --superficie: #191d22;
-  --elevada: #20252c;
-  --borde: #333b46;
-  --texto: #eef0f4;
-  --tenue: #b6bdc8;
-  --acento: #accbf2;
-  --activo: #263449;
+  --base: light-dark(#ebeff4, #111317);
+  --superficie: light-dark(#ffffff, #191d22);
+  --elevada: light-dark(#f4f6f9, #20252c);
+  --borde: light-dark(#bec9d6, #333b46);
+  --texto: light-dark(#182331, #eef0f4);
+  --tenue: light-dark(#4e5d70, #b6bdc8);
+  --acento: light-dark(#365e95, #accbf2);
+  --sobre-acento: light-dark(#ffffff, #111317);
+  --acento-hover: light-dark(#284b79, #d3e6ff);
+  --activo: light-dark(#dce8f7, #263449);
+  --rejilla: light-dark(#becbda, #424c5a);
+  --ruta: light-dark(#137557, #78c8b3);
+  --ruta-alterna: light-dark(#576779, #8390a3);
+  --condicion: light-dark(#835a12, #e1b76b);
+  --exito: light-dark(#196348, #a1dfcb);
+  --sombra: light-dark(#2f426627, #0006);
   position: relative;
   min-width: 0;
   overflow: hidden;
@@ -16,7 +24,7 @@
   background: var(--base);
   border: 1px solid var(--borde);
   border-radius: .85rem;
-  box-shadow: 0 18px 44px #11172432;
+  box-shadow: 0 18px 44px var(--sombra);
   font: 500 clamp(.64rem, 2cqw, .81rem)/1.35 Inter, "Segoe UI", system-ui, sans-serif;
 }
 .app-demo button { cursor: pointer; }
@@ -93,7 +101,7 @@
   padding: .32rem .55rem;
   color: var(--tenue);
 }
-.entrada-demo span:last-child { background: var(--acento); color: var(--base); border-radius: 50%; padding: .1rem .36rem; }
+.entrada-demo span:last-child { background: var(--acento); color: var(--sobre-acento); border-radius: 50%; padding: .1rem .36rem; }
 .escritorio-demo { min-height: clamp(17rem, 57cqw, 23rem); }
 .ajustes-demo {
   display: grid;
@@ -102,7 +110,7 @@
   border: 1px solid var(--borde);
   background: var(--superficie);
   border-radius: .6rem;
-  box-shadow: 0 8px 18px #0006;
+  box-shadow: 0 8px 18px var(--sombra);
 }
 .ajustes-cuerpo, .maquina-cuerpo > div { padding: .65rem; }
 .ajustes-cuerpo p, .maquina-cuerpo p { color: var(--tenue); margin: .4rem 0 .65rem; }
@@ -115,8 +123,8 @@
 .ajustes-cuerpo:has(.forma-demo label:nth-of-type(2) :checked) .muestras-barras i { border-radius: .8rem; }
 .ajustes-cuerpo:has(.forma-demo label:nth-of-type(3) :checked) .muestras-barras i { border-radius: .4rem; }
 .maquina-cuerpo small { display: block; color: var(--tenue); margin-top: .5rem; }
-.maquina-cuerpo button, .mandos-flujo button { background: var(--acento); color: var(--base); font-weight: 700; }
-.maquina-cuerpo button:hover, .mandos-flujo button:hover { background: #d3e6ff; }
+.maquina-cuerpo button, .mandos-flujo button { background: var(--acento); color: var(--sobre-acento); font-weight: 700; }
+.maquina-cuerpo button:hover, .mandos-flujo button:hover { background: var(--acento-hover); }
 .lanzador-demo { padding: 1rem; background: var(--elevada); }
 .lanzador-demo label {
   display: flex;
@@ -129,22 +137,22 @@
 .lanzador-demo input { width: 100%; border: 0; background: transparent; color: inherit; font: inherit; }
 .lanzador-demo p { margin-top: .8rem; }
 .iconos-demo { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1rem; text-align: center; }
-.iconos-demo i { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; margin: 0 auto .3rem; background: var(--acento); color: var(--base); border-radius: .65rem; font: 700 1rem/1 system-ui; }
+.iconos-demo i { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; margin: 0 auto .3rem; background: var(--acento); color: var(--sobre-acento); border-radius: .65rem; font: 700 1rem/1 system-ui; }
 .lienzo-demo {
   margin: .25rem .35rem .35rem 2.5rem;
   padding: .5rem;
   border-radius: .56rem;
-  background: radial-gradient(#424c5a 1px, transparent 1px) 0 0/14px 14px var(--superficie);
+  background: radial-gradient(var(--rejilla) 1px, transparent 1px) 0 0/14px 14px var(--superficie);
 }
 .mandos-flujo, .pie-flujo { display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
 .mandos-flujo > span, .pie-flujo > * { padding: .3rem .45rem; border: 1px solid var(--borde); border-radius: .4rem; background: var(--elevada); }
 .pie-flujo p { color: var(--tenue); }
 .plano-flujo { position: relative; height: clamp(10rem,40cqw,18rem); }
 .plano-flujo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.plano-flujo path { fill: none; stroke: #78c8b3; stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
-.plano-flujo .ruta-alterna { stroke: #8390a3; }
+.plano-flujo path { fill: none; stroke: var(--ruta); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+.plano-flujo .ruta-alterna { stroke: var(--ruta-alterna); }
 .app-demo .nodo {
-  --nodo: #8fbaff;
+  --nodo: var(--acento);
   position: absolute;
   top: var(--ny);
   left: var(--nx);
@@ -172,12 +180,12 @@
 .nodo::before { left: -3px; }
 .nodo::after { right: -3px; }
 .nodo-0::before { display: none; }
-.app-demo .nodo-0 { --nodo: #78c8b3; }
-.app-demo .nodo-2 { --nodo: #e1b76b; }
+.app-demo .nodo-0 { --nodo: var(--ruta); }
+.app-demo .nodo-2 { --nodo: var(--condicion); }
 .nodo .icono-nodo { color: var(--nodo); font-size: 1.2em; }
 .nodo small { display: block; color: var(--tenue); }
 .nodo[aria-pressed="true"], .flujo-probado .nodo:not(.nodo-3) { box-shadow: 0 0 0 2px var(--nodo); }
-.flujo-probado .pie-flujo p { color: #a1dfcb; }
+.flujo-probado .pie-flujo p { color: var(--exito); }
 @media (max-width: 440px) {
   .ajustes-demo { margin-right: .35rem; }
   .nodo .icono-nodo { display: none; }
